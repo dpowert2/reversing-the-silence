@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reversing the Silence — Hearing Loss & Cognitive Decline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E2E6ED;
+      --surface: #FFFFFF;
+      --surface-muted: #F3F4F6;
+      --border: #E5E8EE;
+      --text-primary: #111827;
+      --text-body: #374151;
+      --text-muted: #6B7280;
+      --text-faint: #9CA3AF;
+      --accent: #E84B3C;
+      --accent-light: #FEF2F0;
+      --data-blue: #7B9BB5;
+      --data-coral: #E84B3C;
+      --data-dark: #1C1C2C;
+      --data-grey: #D1D5DB;
+      --success: #16A34A;
+      --warning: #D97706;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-pill: 999px;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--data-dark);
+      color: #fff;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,75,60,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,155,181,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-kicker::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+    .hero-deck {
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+    }
+    .hero-meta {
+      margin-top: 32px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      font-family: var(--font-mono);
+    }
+
+    /* ── ARTICLE CONTAINER ── */
+    .article-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── TABLE OF CONTENTS ── */
+    .toc {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      margin: -28px auto 48px;
+      max-width: 780px;
+      position: relative;
+      z-index: 2;
+    }
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 14px;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 32px;
+    }
+    @media (max-width: 600px) {
+      .toc ol { grid-template-columns: 1fr; }
+    }
+    .toc li {
+      counter-increment: toc;
+      position: relative;
+    }
+    .toc li a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-body);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .toc li a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .toc li a:hover { color: var(--accent); }
+
+    /* ── SECTION HEADERS ── */
+    .section-header {
+      margin: 56px 0 28px;
+      padding-top: 16px;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--bg);
+      line-height: 1;
+      margin-bottom: -12px;
+      letter-spacing: -3px;
+    }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .section-header .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ── PROSE ── */
+    .prose p {
+      margin-bottom: 18px;
+    }
+    .prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ── CALLOUT CARDS ── */
+    .callout {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      margin: 32px 0;
+    }
+    .callout-accent {
+      border-left: 4px solid var(--accent);
+    }
+    .callout-blue {
+      border-left: 4px solid var(--data-blue);
+    }
+    .callout-success {
+      border-left: 4px solid var(--success);
+    }
+    .callout-warning {
+      border-left: 4px solid var(--warning);
+    }
+    .callout-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .callout-label.red { color: var(--accent); }
+    .callout-label.blue { color: var(--data-blue); }
+    .callout-label.green { color: var(--success); }
+    .callout-label.amber { color: var(--warning); }
+    .callout h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .callout p {
+      font-size: 14px;
+      color: var(--text-body);
+      margin-bottom: 8px;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* ── BIG STAT ── */
+    .big-stat {
+      text-align: center;
+      padding: 24px 16px;
+    }
+    .big-stat-num {
+      font-family: var(--font-mono);
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .big-stat-num .accent { color: var(--accent); }
+    .big-stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ── STAT STRIP ── */
+    .stat-strip {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 32px 0;
+      background: var(--surface);
+    }
+    .stat-strip-cell {
+      flex: 1;
+      padding: 20px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-strip-cell:last-child { border-right: none; }
+    .stat-strip-val {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .stat-strip-val .up { color: var(--success); }
+    .stat-strip-val .down { color: var(--accent); }
+    .stat-strip-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    @media (max-width: 600px) {
+      .stat-strip { flex-wrap: wrap; }
+      .stat-strip-cell { flex: 1 1 50%; border-bottom: 1px solid var(--border); }
+    }
+
+    /* ── INTERVENTION CARDS ── */
+    .intervention-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    @media (max-width: 640px) {
+      .intervention-grid { grid-template-columns: 1fr; }
+    }
+    .int-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .int-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .int-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .int-card-icon.blue { background: rgba(123,155,181,0.15); }
+    .int-card-icon.coral { background: var(--accent-light); }
+    .int-card-icon.green { background: rgba(22,163,74,0.1); }
+    .int-card-icon.amber { background: rgba(217,119,6,0.1); }
+    .int-card-icon.dark { background: rgba(28,28,44,0.08); }
+    .int-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .int-card-body {
+      font-size: 13px;
+      color: var(--text-body);
+      flex: 1;
+    }
+    .int-card-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .badge-evidence { background: rgba(22,163,74,0.1); color: var(--success); }
+    .badge-moderate { background: rgba(217,119,6,0.1); color: var(--warning); }
+    .badge-early { background: rgba(123,155,181,0.15); color: var(--data-blue); }
+    .badge-cost-low { background: var(--surface-muted); color: var(--text-muted); }
+    .badge-cost-high { background: var(--accent-light); color: var(--accent); }
+    .badge-risk-low { background: rgba(22,163,74,0.1); color: var(--success); }
+    .badge-risk-mod { background: rgba(217,119,6,0.1); color: var(--warning); }
+    .badge-risk-high { background: var(--accent-light); color: var(--accent); }
+
+    /* ── PRO/CON ── */
+    .procon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+    @media (max-width: 500px) {
+      .procon { grid-template-columns: 1fr; }
+    }
+    .procon-col { padding: 8px 0; }
+    .procon-col + .procon-col { border-left: 1px solid var(--border); padding-left: 14px; }
+    @media (max-width: 500px) {
+      .procon-col + .procon-col { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 8px; }
+    }
+    .procon-title {
+      font-weight: 700;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .procon-title.pro { color: var(--success); }
+    .procon-title.con { color: var(--accent); }
+    .procon ul {
+      list-style: none;
+      padding: 0;
+    }
+    .procon li {
+      padding: 2px 0;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .procon li::before {
+      content: '→ ';
+      color: var(--text-faint);
+    }
+
+    /* ── WIDE CARD (full-bleed interventions) ── */
+    .wide-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      margin: 24px 0;
+    }
+    .wide-card h4 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .wide-card .efficacy-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0 8px;
+    }
+    .efficacy-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .efficacy-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .efficacy-fill.blue { background: var(--data-blue); }
+    .efficacy-fill.coral { background: var(--accent); }
+    .efficacy-fill.green { background: var(--success); }
+    .efficacy-pct {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* ── TIMELINE / PHASES ── */
+    .phase-timeline {
+      margin: 32px 0;
+      position: relative;
+    }
+    .phase-timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .phase-item {
+      position: relative;
+      padding-left: 52px;
+      padding-bottom: 28px;
+    }
+    .phase-item:last-child { padding-bottom: 0; }
+    .phase-dot {
+      position: absolute;
+      left: 8px;
+      top: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .phase-dot.p1 { background: var(--accent); }
+    .phase-dot.p2 { background: var(--data-blue); }
+    .phase-dot.p3 { background: var(--success); }
+    .phase-dot.p4 { background: var(--text-muted); }
+    .phase-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .phase-label.p1 { color: var(--accent); }
+    .phase-label.p2 { color: var(--data-blue); }
+    .phase-label.p3 { color: var(--success); }
+    .phase-label.p4 { color: var(--text-muted); }
+    .phase-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .phase-body {
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    /* ── DIAGRAM (risk factor visual) ── */
+    .risk-diagram {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      margin: 32px 0;
+    }
+    .risk-diagram h4 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+    .risk-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .risk-bar-label {
+      width: 130px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-body);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .risk-bar-track {
+      flex: 1;
+      height: 20px;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .risk-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 40px;
+    }
+    .risk-bar-fill.hearing { background: var(--accent); }
+    .risk-bar-fill.social { background: var(--data-blue); }
+    .risk-bar-fill.edu { background: #6366F1; }
+    .risk-bar-fill.dep { background: #8B5CF6; }
+    .risk-bar-fill.tbi { background: #F59E0B; }
+    .risk-bar-fill.inact { background: #10B981; }
+    .risk-bar-fill.smok { background: #6B7280; }
+    .risk-note {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 10px;
+      font-style: italic;
+    }
+    @media (max-width: 500px) {
+      .risk-bar-label { width: 80px; font-size: 11px; }
+    }
+
+    /* ── PATHWAY DIAGRAM ── */
+    .pathway-diagram {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .pathway-diagram h4 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .pathway-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pathway-node {
+      background: var(--data-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pathway-node.highlight { background: var(--accent); }
+    .pathway-arrow {
+      font-size: 18px;
+      color: var(--text-faint);
+    }
+    .pathway-branches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .pathway-branches { grid-template-columns: 1fr 1fr; }
+    }
+    .pathway-branch {
+      background: var(--surface-muted);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      font-size: 12px;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+    .pathway-branch strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      margin: 40px 0;
+      padding: 0 32px;
+      border-left: 3px solid var(--accent);
+    }
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .pull-quote cite {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-style: normal;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── FOOTER ── */
+    .article-footer {
+      text-align: center;
+      padding: 48px 24px 64px;
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+    .article-footer a { color: var(--data-blue); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Evidence-Based Research Briefing</div>
+    <h1>Reversing the Silence</h1>
+    <p class="hero-deck">When hearing fades, the brain follows. For a 79-year-old woman whose cognitive decline began with hearing loss, the evidence points to a clear, multi-layered strategy — and the window for meaningful intervention is still open.</p>
+    <p class="hero-meta">Compiled April 2026 · Sources include The Lancet Commission 2024, ACHIEVE Trial, FINGER/POINTER studies</p>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════ TOC ═══════════════════════════════ -->
+<div class="article-wrap">
+  <nav class="toc fade-in">
+    <div class="toc-label">Contents</div>
+    <ol>
+      <li><a href="#s1">How hearing loss drives cognitive decline</a></li>
+      <li><a href="#s2">The #1 action: hearing intervention</a></li>
+      <li><a href="#s3">Pharmaceutical options</a></li>
+      <li><a href="#s4">Novel & emerging treatments</a></li>
+      <li><a href="#s5">Lifestyle interventions</a></li>
+      <li><a href="#s6">Auditory rehabilitation beyond hearing aids</a></li>
+      <li><a href="#s7">The action plan</a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ═══════════════════════ SECTION 1: THE LINK ═══════════════════════ -->
+<div class="article-wrap prose">
+
+  <div class="section-header fade-in" id="s1">
+    <div class="section-num">01</div>
+    <h2>How hearing loss drives cognitive decline</h2>
+    <p class="section-sub">The largest modifiable risk factor for dementia — and four reinforcing pathways</p>
+  </div>
+
+  <p class="fade-in">The 2024 Lancet Commission on dementia prevention identifies <strong>14 modifiable risk factors</strong> responsible for roughly 45% of all dementia cases worldwide. Hearing loss sits at the top of that list, accounting for <strong>7% of all dementia cases</strong> — more than any other single factor.</p>
+
+  <p class="fade-in">Frank Lin's foundational 2011 Baltimore Longitudinal Study established a stark dose-response gradient: mild hearing loss doubles dementia risk, moderate loss triples it, and severe loss increases risk nearly fivefold. The 2024 Lancet meta-analysis of six large cohort studies confirmed a <strong>37% increased risk of incident dementia</strong> attributable to hearing loss alone.</p>
+
+  <!-- RISK FACTOR DIAGRAM -->
+  <div class="risk-diagram fade-in">
+    <h4>Modifiable risk factors for dementia — population attributable fraction</h4>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Hearing loss</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill hearing" style="width:70%">7%</div></div>
+    </div>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Social isolation</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill social" style="width:50%">5%</div></div>
+    </div>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Less education</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill edu" style="width:50%">5%</div></div>
+    </div>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Depression</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill dep" style="width:30%">3%</div></div>
+    </div>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Head injury</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill tbi" style="width:30%">3%</div></div>
+    </div>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Physical inactivity</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill inact" style="width:20%">2%</div></div>
+    </div>
+    <div class="risk-bar-row">
+      <div class="risk-bar-label">Smoking</div>
+      <div class="risk-bar-track"><div class="risk-bar-fill smok" style="width:20%">2%</div></div>
+    </div>
+    <p class="risk-note">Source: 2024 Lancet Commission on dementia. Bars are scaled proportionally, not to absolute value.</p>
+  </div>
+
+  <p class="fade-in">Four mechanisms operate simultaneously, reinforcing each other in a vicious cycle.</p>
+
+  <!-- PATHWAY DIAGRAM -->
+  <div class="pathway-diagram fade-in">
+    <h4>Four pathways from hearing loss to cognitive decline</h4>
+    <div class="pathway-flow">
+      <div class="pathway-node highlight">Hearing Loss</div>
+      <div class="pathway-arrow">→</div>
+      <div class="pathway-node">Cognitive Decline</div>
+    </div>
+    <div class="pathway-branches">
+      <div class="pathway-branch">
+        <strong>Cognitive Load</strong>
+        Brain diverts resources from memory/executive function to basic sound processing
+      </div>
+      <div class="pathway-branch">
+        <strong>Sensory Deprivation</strong>
+        Reduced auditory input causes temporal lobe atrophy in memory-critical regions
+      </div>
+      <div class="pathway-branch">
+        <strong>Social Isolation</strong>
+        Communication difficulty leads to withdrawal, loneliness, and reduced stimulation
+      </div>
+      <div class="pathway-branch">
+        <strong>Common Cause</strong>
+        Shared vascular or neurodegenerative processes may drive both conditions
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════ SECTION 2: HEARING INTERVENTION ═══════════════════════ -->
+
+  <div class="section-header fade-in" id="s2">
+    <div class="section-num">02</div>
+    <h2>The #1 action — hearing intervention</h2>
+    <p class="section-sub">The single most impactful step, backed by the strongest evidence</p>
+  </div>
+
+  <div class="callout callout-accent fade-in">
+    <div class="big-stat">
+      <div class="big-stat-num"><span class="accent">48%</span></div>
+      <div class="big-stat-label">Reduction in cognitive decline rate in high-risk participants who received hearing aids</div>
+      <div class="big-stat-label" style="margin-top:4px;font-style:italic;color:var(--text-faint)">ACHIEVE trial, The Lancet 2023 · 977 participants aged 70-84</div>
+    </div>
+  </div>
+
+  <p class="fade-in">The ACHIEVE randomised controlled trial is the landmark study. Among 977 adults aged 70-84, those in the pre-specified <strong>high-risk subgroup</strong> — participants with greater baseline cardiovascular risk and lower cognitive scores — hearing intervention slowed cognitive decline by <strong>48%</strong> over three years. The top quartile of risk saw an even more dramatic <strong>62% reduction</strong>.</p>
+
+  <p class="fade-in">A 2023 JAMA Neurology meta-analysis pooling <strong>137,484 participants</strong> confirmed the broader signal: hearing device use was associated with a 19% decrease in cognitive decline hazard (HR 0.81). Cochlear implant studies show consistent cognitive improvement at one year, especially in those already showing impairment.</p>
+
+  <p class="fade-in">Timing matters. The French PAQUID cohort study found that hearing aid adoption <strong>within three years</strong> of diagnosis provides significantly greater protection than delayed treatment. This patient fits the high-risk profile precisely — her cognitive decline followed hearing loss onset.</p>
+
+  <div class="stat-strip fade-in">
+    <div class="stat-strip-cell">
+      <div class="stat-strip-val">48%</div>
+      <div class="stat-strip-lbl">Decline slowed<br>(high-risk)</div>
+    </div>
+    <div class="stat-strip-cell">
+      <div class="stat-strip-val">62%</div>
+      <div class="stat-strip-lbl">Top quartile<br>reduction</div>
+    </div>
+    <div class="stat-strip-cell">
+      <div class="stat-strip-val">19%</div>
+      <div class="stat-strip-lbl">Meta-analysis<br>HR reduction</div>
+    </div>
+    <div class="stat-strip-cell">
+      <div class="stat-strip-val">3 yrs</div>
+      <div class="stat-strip-lbl">Early adoption<br>window</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════ SECTION 3: PHARMACEUTICALS ═══════════════════════ -->
+
+  <div class="section-header fade-in" id="s3">
+    <div class="section-num">03</div>
+    <h2>Pharmaceutical options</h2>
+    <p class="section-sub">Established drugs, disease-modifying antibodies, and the pipeline</p>
+  </div>
+
+  <!-- 3a: Established drugs -->
+  <div class="callout callout-blue fade-in">
+    <div class="callout-label blue">Established Drugs</div>
+    <h3>Cholinesterase inhibitors & memantine</h3>
+    <p><strong>Donepezil</strong> remains the standard first-line treatment, improving ADAS-Cog scores by approximately 2.7 points and MMSE by ~1.4 points over six months. The effect is modest but real and measurable.</p>
+    <p><strong>Benzgalantamine (Zunveyl)</strong>, approved July 2024, offers the same cholinesterase inhibition with meaningfully reduced gastrointestinal side effects — a common reason patients stop treatment.</p>
+    <p><strong>Memantine</strong> is added for moderate-to-severe stages and is particularly helpful with agitation and behavioural symptoms.</p>
+  </div>
+
+  <!-- 3b: Anti-amyloid antibodies -->
+  <div class="callout-label red fade-in" style="margin-top:32px;margin-bottom:12px">Anti-Amyloid Antibodies — Disease-Modifying Therapies</div>
+
+  <div class="intervention-grid fade-in">
+    <!-- Lecanemab -->
+    <div class="int-card">
+      <div class="int-card-header">
+        <div class="int-card-icon coral">&#x1F489;</div>
+        <h4>Lecanemab (Leqembi)</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:8px"><strong>27% slowing</strong> on CDR-SB over 18 months. Real-world persistence at 18 months: 78%.</p>
+        <p style="margin-bottom:8px">Subcutaneous autoinjector approved August 2025 — no more IV infusions for maintenance.</p>
+        <p style="margin-bottom:4px;font-size:12px;color:var(--text-muted)">~$26,500/year</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-evidence">Strong evidence</span>
+        <span class="badge badge-cost-high">High cost</span>
+        <span class="badge badge-risk-mod">Moderate risk (ARIA)</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>First true disease-modifying therapy</li>
+            <li>Strong real-world data</li>
+            <li>SubQ convenience</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Requires amyloid confirmation</li>
+            <li>Regular MRI monitoring</li>
+            <li>ARIA risk (&gt;30% APOE4 homozygotes)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donanemab -->
+    <div class="int-card">
+      <div class="int-card-header">
+        <div class="int-card-icon blue">&#x1F489;</div>
+        <h4>Donanemab (Kisunla)</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:8px"><strong>35% slowing</strong> on iADRS, 36% on CDR-SB (low tau subgroup). <strong>47% showed zero progression</strong> at 1 year.</p>
+        <p style="margin-bottom:8px">Time-limited therapy — treatment stops when plaques clear (~12 months for &gt;50% of patients).</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-evidence">Strong evidence</span>
+        <span class="badge badge-cost-high">High cost</span>
+        <span class="badge badge-risk-mod">Moderate risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Strongest efficacy data</li>
+            <li>Time-limited (can stop)</li>
+            <li>47% zero progression</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Same candidacy requirements</li>
+            <li>ARIA risk</li>
+            <li>Age 79 = ~25% slowing (vs 35%)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Candidacy requirements -->
+  <div class="callout callout-warning fade-in">
+    <div class="callout-label amber">Candidacy Requirements</div>
+    <h3>Who qualifies for anti-amyloid therapy?</h3>
+    <p>Must be <strong>MCI or mild dementia</strong> — not moderate or severe. Confirmed amyloid pathology via PET scan or plasma pTau217/A&#946;42 blood test. <strong>APOE genotyping required</strong> — homozygotes face &gt;30% ARIA risk. Regular MRI monitoring is mandatory throughout treatment.</p>
+    <p>At age 79, benefit is attenuated compared to younger cohorts but remains clinically meaningful.</p>
+  </div>
+
+  <!-- 3c: GLP-1 -->
+  <div class="callout callout-warning fade-in">
+    <div class="callout-label amber">GLP-1 Agonists — Mixed Results</div>
+    <h3>Semaglutide failed; liraglutide continues</h3>
+    <p><strong>Semaglutide:</strong> EVOKE/EVOKE+ Phase 3 trials failed to meet primary endpoints despite promising observational data (40-70% lower risk). Novo Nordisk ended the programme.</p>
+    <p><strong>Liraglutide:</strong> The ELAD Phase 2b trial showed 18% slower cognitive decline and 50% less brain volume loss. Two Phase 3 trials are underway with results expected late 2026.</p>
+    <p style="font-weight:600;color:var(--text-primary)">Verdict: Do not pursue semaglutide for this indication. Watch liraglutide Phase 3 results.</p>
+  </div>
+
+  <!-- 3d: Pipeline drugs -->
+  <div class="callout-label red fade-in" style="margin-top:32px;margin-bottom:12px">Pipeline Drugs</div>
+
+  <div class="wide-card fade-in">
+    <h4>Remternetug</h4>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Phase 3, results ~2029 &middot; Subcutaneous self-administered anti-amyloid</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill coral" style="width:30%"></div></div>
+      <div class="efficacy-pct">~30%</div>
+    </div>
+  </div>
+
+  <div class="wide-card fade-in">
+    <h4>ALZ-801 (oral)</h4>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Phase 3 results in &middot; 52% slower decline in APOE4 homozygotes, NO ARIA</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill green" style="width:52%"></div></div>
+      <div class="efficacy-pct">52%</div>
+    </div>
+  </div>
+
+  <div class="wide-card fade-in">
+    <h4>Etalanetug (anti-tau)</h4>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Phase 2, combo with lecanemab &middot; First serious anti-tau + anti-amyloid combination</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill blue" style="width:25%"></div></div>
+      <div class="efficacy-pct">~25%</div>
+    </div>
+  </div>
+
+  <div class="wide-card fade-in">
+    <h4>Low-dose lithium</h4>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Observational + small RCTs &middot; Targets tau via GSK-3&#946; inhibition</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill blue" style="width:20%"></div></div>
+      <div class="efficacy-pct">~20%</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════ SECTION 4: NOVEL TREATMENTS ═══════════════════════ -->
+
+  <div class="section-header fade-in" id="s4">
+    <div class="section-num">04</div>
+    <h2>Novel & emerging treatments</h2>
+    <p class="section-sub">From gamma light pulses to gene therapy — what's working and what's next</p>
+  </div>
+
+  <div class="intervention-grid">
+    <!-- 40 Hz Gamma -->
+    <div class="int-card fade-in">
+      <div class="int-card-header">
+        <div class="int-card-icon coral">&#x1F4A1;</div>
+        <h4>40 Hz Gamma Sensory Stimulation</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:6px;font-size:13px">Cognito Spectris device. <strong>83% reduction in MMSE decline</strong> at 6 months (Phase 2 OVERTURE trial).</p>
+        <p style="margin-bottom:6px;font-size:13px">1 hour/day at home — light + sound pulses at 40 Hz. FDA Breakthrough Device Designation, entering Phase 3.</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-moderate">Phase 2</span>
+        <span class="badge badge-cost-low">Low cost</span>
+        <span class="badge badge-risk-low">Low risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Non-invasive, drug-free</li>
+            <li>Dramatic early results</li>
+            <li>Home use</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Phase 2 only (unconfirmed)</li>
+            <li>Daily 1-hour commitment</li>
+            <li>Not yet FDA-approved</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photobiomodulation -->
+    <div class="int-card fade-in">
+      <div class="int-card-header">
+        <div class="int-card-icon amber">&#x1F506;</div>
+        <h4>Transcranial Photobiomodulation</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:6px;font-size:13px">Vielight Neuro Gamma. ADAS-Cog improvement of <strong>7.4 points</strong>, MMSE +2.6 in pilot studies.</p>
+        <p style="margin-bottom:6px;font-size:13px">Commercially available ~$1,749 as "wellness" device. 228-patient pivotal trial underway.</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-early">Early evidence</span>
+        <span class="badge badge-cost-low">Moderate cost</span>
+        <span class="badge badge-risk-low">Low risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Available now (no Rx)</li>
+            <li>Minimal risk</li>
+            <li>UCSF replication</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Not FDA-approved</li>
+            <li>Small pilot studies</li>
+            <li>Expensive device</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focused Ultrasound -->
+    <div class="int-card fade-in">
+      <div class="int-card-header">
+        <div class="int-card-icon blue">&#x1F50A;</div>
+        <h4>Focused Ultrasound (BBB Opening)</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:6px;font-size:13px">2025 Korean trial: amyloid reduced in 4/6 patients <strong>without any drug</strong>.</p>
+        <p style="margin-bottom:6px;font-size:13px">Combined with lecanemab: 32% greater amyloid reduction (NEJM 2024). MRI-guided procedure.</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-early">Early evidence</span>
+        <span class="badge badge-risk-mod">Moderate risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Non-invasive</li>
+            <li>Enhances drug delivery</li>
+            <li>Works without drugs</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Phase 1-2 only</li>
+            <li>Clinical trials only</li>
+            <li>MRI-guided procedure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gene Therapy -->
+    <div class="int-card fade-in">
+      <div class="int-card-header">
+        <div class="int-card-icon dark">&#x1F9EC;</div>
+        <h4>Gene Therapy (Lexeo LX1001)</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:6px;font-size:13px">Delivers protective <strong>APOE2 gene</strong> to APOE4 carriers via AAV vector.</p>
+        <p style="margin-bottom:6px;font-size:13px">Phase 1/2: durable APOE2 expression, tau biomarker reductions. One-time treatment potential.</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-early">Early evidence</span>
+        <span class="badge badge-risk-high">Higher risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Addresses root genetic cause</li>
+            <li>One-time treatment</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>APOE4 carriers only</li>
+            <li>Requires brain injection</li>
+            <li>Years from availability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stem Cells -->
+    <div class="int-card fade-in">
+      <div class="int-card-header">
+        <div class="int-card-icon green">&#x1F9EB;</div>
+        <h4>Stem Cells (Laromestrocel)</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:6px;font-size:13px">Phase 2a CLEAR MIND: <strong>84% reduction</strong> in left hippocampal volume loss.</p>
+        <p style="margin-bottom:6px;font-size:13px">Published Nature Medicine 2025. Addresses neuroinflammation directly via IV infusion.</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-moderate">Phase 2</span>
+        <span class="badge badge-risk-mod">Moderate risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Targets neuroinflammation</li>
+            <li>Structural preservation</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Requires IV infusion</li>
+            <li>Phase 2 only</li>
+            <li>Years from market</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- rTMS -->
+    <div class="int-card fade-in">
+      <div class="int-card-header">
+        <div class="int-card-icon blue">&#x1F9F2;</div>
+        <h4>rTMS (Repetitive TMS)</h4>
+      </div>
+      <div class="int-card-body">
+        <p style="margin-bottom:6px;font-size:13px">Multiple meta-analyses show cognitive benefits in MCI and early AD.</p>
+        <p style="margin-bottom:6px;font-size:13px">FDA-cleared for depression, available <strong>off-label</strong> for cognition through neurology clinics.</p>
+      </div>
+      <div class="int-card-meta">
+        <span class="badge badge-moderate">Moderate evidence</span>
+        <span class="badge badge-cost-low">Moderate cost</span>
+        <span class="badge badge-risk-low">Low risk</span>
+      </div>
+      <div class="procon">
+        <div class="procon-col">
+          <div class="procon-title pro">Pros</div>
+          <ul>
+            <li>Available now</li>
+            <li>Non-invasive</li>
+            <li>Good safety profile</li>
+          </ul>
+        </div>
+        <div class="procon-col">
+          <div class="procon-title con">Cons</div>
+          <ul>
+            <li>Requires clinic visits</li>
+            <li>Off-label use</li>
+            <li>Benefits may be temporary</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════ SECTION 5: LIFESTYLE ═══════════════════════ -->
+
+  <div class="section-header fade-in" id="s5">
+    <div class="section-num">05</div>
+    <h2>Lifestyle interventions with strong evidence</h2>
+    <p class="section-sub">Training, movement, diet, sleep — the modifiable foundations</p>
+  </div>
+
+  <div class="callout callout-accent fade-in">
+    <div class="big-stat">
+      <div class="big-stat-num"><span class="accent">25%</span></div>
+      <div class="big-stat-label">Reduction in Alzheimer's diagnoses over 20 years with speed-of-processing training</div>
+      <div class="big-stat-label" style="margin-top:4px;font-style:italic;color:var(--text-faint)">ACTIVE trial 20-year follow-up, published February 2026</div>
+    </div>
+  </div>
+
+  <!-- Cognitive training -->
+  <div class="wide-card fade-in">
+    <h4>Cognitive training — BrainHQ "Double Decision"</h4>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px">The ACTIVE trial's 20-year follow-up found a <strong>25% reduction in Alzheimer's diagnoses</strong> — but only for speed-of-processing training. Memory and reasoning training did not reduce risk.</p>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px">Protocol: 10 sessions of 60-75 minutes over 5-6 weeks, plus periodic boosters. Lumosity was fined $2M by the FTC for deceptive advertising — it has no comparable evidence.</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill green" style="width:25%"></div></div>
+      <div class="efficacy-pct">25%</div>
+    </div>
+  </div>
+
+  <!-- Physical exercise -->
+  <div class="wide-card fade-in">
+    <h4>Physical exercise</h4>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px">The EXERT trial showed both moderate aerobic and low-intensity stretching stalled decline in MCI. A 2025 meta-analysis of 109 RCTs found <strong>resistance training best for overall cognition</strong>, aerobic best for memory.</p>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px"><strong>Recommended:</strong> Walking 20-30 min 3-4x/week + light resistance 2-3x/week + tai chi or dance 1-2x/week.</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill blue" style="width:20%"></div></div>
+      <div class="efficacy-pct">~20%</div>
+    </div>
+  </div>
+
+  <!-- Diet & supplementation -->
+  <div class="wide-card fade-in">
+    <h4>Diet & supplementation</h4>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px"><strong>MIND/Mediterranean diet:</strong> up to 53% reduced AD risk in the Rush University observational study.</p>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px"><strong>VITACOG trial:</strong> high-dose B vitamins slowed brain atrophy by 53% in MCI patients with elevated homocysteine — but only when omega-3 status was adequate. High-dose omega-3 (&ge;1.5g DHA/day) shows moderate evidence for MCI.</p>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px"><strong>Action:</strong> Test homocysteine levels. Test omega-3 status. Supplement both if indicated.</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill green" style="width:53%"></div></div>
+      <div class="efficacy-pct">53%</div>
+    </div>
+    <p style="font-size:11px;color:var(--text-faint);margin-top:4px;font-style:italic">B-vitamin brain atrophy reduction, conditional on elevated homocysteine + adequate omega-3</p>
+  </div>
+
+  <!-- Sleep & social -->
+  <div class="wide-card fade-in">
+    <h4>Sleep & social engagement</h4>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px">The glymphatic system clears amyloid-&#946; during NREM slow-wave sleep. Sleep apnoea treatment (CPAP) significantly improves cognition in affected patients.</p>
+    <p style="font-size:13px;color:var(--text-body);margin-bottom:8px"><strong>Social isolation</strong> is the largest late-life risk factor at 5% PAF per the 2024 Lancet Commission. A cross-national study of 101,581 people confirmed social isolation directly accelerates cognitive decline.</p>
+    <div class="efficacy-bar">
+      <div class="efficacy-track"><div class="efficacy-fill blue" style="width:25%"></div></div>
+      <div class="efficacy-pct">~25%</div>
+    </div>
+    <p style="font-size:11px;color:var(--text-faint);margin-top:4px;font-style:italic">Combined sleep + social engagement estimated effect</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════ SECTION 6: AUDITORY REHAB ═══════════════════════ -->
+
+  <div class="section-header fade-in" id="s6">
+    <div class="section-num">06</div>
+    <h2>Auditory rehabilitation beyond hearing aids</h2>
+    <p class="section-sub">Training the brain to use the sound it receives</p>
+  </div>
+
+  <p class="fade-in">Hearing aids restore the signal, but the brain must be retrained to process it. Auditory rehabilitation bridges this gap — and emerging evidence shows that combining auditory and cognitive training produces greater neuroplastic change than either intervention alone.</p>
+
+  <div class="callout callout-blue fade-in">
+    <div class="callout-label blue">Key Programmes</div>
+    <h3>Structured auditory rehabilitation</h3>
+    <p><strong>LACE AI Pro:</strong> 30 minutes/day for 4 weeks. Improves speech-in-noise perception — the single biggest complaint of hearing aid users.</p>
+    <p><strong>clEAR:</strong> Customised auditory rehabilitation exercises tailored to individual hearing profiles and daily challenges.</p>
+    <p><strong>Combined auditory-cognitive training</strong> (2022 RCT): Improved brain plasticity markers more than either modality alone. This dual approach is particularly relevant for this patient.</p>
+  </div>
+
+  <div class="callout callout-success fade-in">
+    <div class="callout-label green">Assistive Technology</div>
+    <h3>Environmental support</h3>
+    <p><strong>FM systems and hearing loops</strong> for group settings — churches, meetings, family gatherings.</p>
+    <p><strong>Captioned telephones and TV amplifiers</strong> for maintaining daily communication and engagement.</p>
+    <p><strong>Auracast Bluetooth LE:</strong> public venues will soon broadcast audio directly to compatible hearing aids — a transformative technology for social participation.</p>
+  </div>
+
+  <div class="callout callout-accent fade-in">
+    <div class="callout-label red">Consider If Needed</div>
+    <h3>Cochlear implant candidacy</h3>
+    <p>If hearing aids provide insufficient benefit with severe-to-profound loss, cochlear implants should be evaluated. Studies consistently show cognitive improvement at one year, with greater gains in those already showing impairment.</p>
+    <p>The 2025 TACT pilot trial confirmed feasibility and safety in MCI patients, opening this pathway for combined hearing-cognitive intervention.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════ SECTION 7: ACTION PLAN ═══════════════════════ -->
+
+  <div class="section-header fade-in" id="s7">
+    <div class="section-num">07</div>
+    <h2>The action plan</h2>
+    <p class="section-sub">A phased strategy — from immediate priorities to long-term monitoring</p>
+  </div>
+
+  <div class="phase-timeline fade-in">
+
+    <!-- Phase 1 -->
+    <div class="phase-item">
+      <div class="phase-dot p1">1</div>
+      <div class="phase-label p1">Phase 1 — Immediate (weeks 1-4)</div>
+      <div class="phase-title">Assessment & hearing intervention</div>
+      <div class="phase-body">
+        <p>Comprehensive audiological evaluation. Properly fitted hearing aids with real-ear verification. Begin auditory rehabilitation programme (LACE or equivalent).</p>
+        <p style="margin-top:8px">Screen and optimise vascular risk factors (BP, LDL, glucose). Check vision. Test homocysteine and omega-3 status. Screen for depression and sleep apnoea. APOE genotyping if considering anti-amyloid therapy.</p>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-item">
+      <div class="phase-dot p2">2</div>
+      <div class="phase-label p2">Phase 2 — Foundation (weeks 2-8)</div>
+      <div class="phase-title">Movement, nutrition, cognitive training</div>
+      <div class="phase-body">
+        <p>Daily walking: start at 15 minutes, progress to 30. MIND/Mediterranean dietary transition.</p>
+        <p style="margin-top:8px">BrainHQ speed-of-processing training: 15-20 minutes, 3-5 times per week. Re-establish social engagement — group activities facilitated by hearing aids.</p>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-item">
+      <div class="phase-dot p3">3</div>
+      <div class="phase-label p3">Phase 3 — Optimisation (weeks 4-12+)</div>
+      <div class="phase-title">Expand the intervention stack</div>
+      <div class="phase-body">
+        <p>Add resistance training 2-3x/week. Add tai chi or dance 1-2x/week. Implement structured sleep hygiene protocol.</p>
+        <p style="margin-top:8px">Targeted supplementation: B vitamins if homocysteine elevated, DHA if omega-3 low, vitamin D if deficient. Assess anti-amyloid antibody candidacy. Consider rTMS or photobiomodulation as adjunctive therapies.</p>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-item">
+      <div class="phase-dot p4">4</div>
+      <div class="phase-label p4">Phase 4 — Ongoing Monitoring</div>
+      <div class="phase-title">Track, adjust, reassess</div>
+      <div class="phase-body">
+        <p>MoCA assessment every 6 months. Annual audiological follow-up with hearing aid adjustment. Vascular risk factor monitoring.</p>
+        <p style="margin-top:8px">Reassess pharmaceutical candidacy as new treatments emerge — the pipeline is active and options will expand.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Closing pull quote -->
+  <div class="pull-quote fade-in">
+    <p>The 2024 Lancet Commission estimates that 45% of dementia cases are preventable through modifiable risk factors. For a patient whose primary risk factor is treatable, the window for meaningful intervention remains open.</p>
+    <cite>Lancet Commission on Dementia Prevention, Intervention, and Care, 2024</cite>
+  </div>
+
+</div><!-- end article-wrap -->
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer class="article-footer">
+  Research compiled April 2026. This is an informational briefing, not medical advice. Consult a qualified healthcare professional before starting any treatment.
+</footer>
+
+<!-- ═══════════════════════ SCROLL ANIMATION ═══════════════════════ -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  });
+</script>
+
+</body>
+</html>
